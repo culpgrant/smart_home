@@ -2,7 +2,7 @@ services:
   # Main home assistant
   homeassistant:
     container_name: homeassistant
-    image: ghcr.io/home-assistant/home-assistant:2026.7.4
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
     volumes:
       - ./config:/config
       - /etc/localtime:/etc/localtime:ro
@@ -40,7 +40,7 @@ services:
   # Matter server - HA -> matter language
   matter-server:
     container_name: matter-server
-    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    image: ghcr.io/matter-js/matterjs-server:stable
     network_mode: host
     volumes:
       - ./matter_server_data:/data

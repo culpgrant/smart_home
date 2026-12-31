@@ -5,6 +5,9 @@ mqtt:
   user: '{FRIGATE_MQTT_USER}'
   password: '{FRIGATE_MQTT_PASSWORD}'
 
+audio:
+  enabled: False
+
 database:
   path: /config/frigate.db
 
@@ -14,13 +17,13 @@ ffmpeg:
 go2rtc:
   streams:
     floodlight_front_driveway:
-      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.45:554/h264Preview_01_sub
+      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.45:554/h264Preview_01_sub
     floodlight_backyard:
-      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.44:554/h264Preview_01_sub
+      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.44:554/h264Preview_01_sub
     floodlight_sideyard:
-      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.47:554/h264Preview_01_sub
+      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.47:554/h264Preview_01_sub
     doorbell:
-      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.43:554/h264Preview_01_sub
+      - rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.43:554/h264Preview_01_sub
 
 
 # detectors:
@@ -72,11 +75,11 @@ cameras:
     ffmpeg:
       inputs:
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.45:554/h264Preview_01_main
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.45:554/h264Preview_01_main
           roles:
             - record
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.45:554/h264Preview_01_sub
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.45:554/h264Preview_01_sub
           roles:
             - detect
     detect:
@@ -117,16 +120,23 @@ cameras:
     motion:
       mask: 0,0.964,0,0.911,0.241,0.913,0.248,0.963
   floodlight_backyard:
+    audio:
+      enabled: True
     ffmpeg:
       inputs:
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.44:554/h264Preview_01_main
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.44:554/h264Preview_01_main
           roles:
             - record
+            - audio
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.44:554/h264Preview_01_sub
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.44:554/h264Preview_01_sub
           roles:
             - detect
+    record:
+      enabled: true
+      continuous:
+        days: 5
     detect:
       enabled: true
       width: 896
@@ -155,13 +165,17 @@ cameras:
     ffmpeg:
       inputs:
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.47:554/h264Preview_01_main
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.47:554/h264Preview_01_main
           roles:
             - record
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.47:554/h264Preview_01_sub
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.47:554/h264Preview_01_sub
           roles:
             - detect
+    record:
+      enabled: true
+      continuous:
+        days: 5
     detect:
       enabled: true
       width: 896
@@ -184,11 +198,11 @@ cameras:
     ffmpeg:
       inputs:
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.43:554/h264Preview_01_main
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.43:554/h264Preview_01_main
           roles:
             - record
         - path:
-            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@192.168.1.43:554/h264Preview_01_sub
+            rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.43:554/h264Preview_01_sub
           roles:
             - detect
       input_args: preset-rtsp-restream

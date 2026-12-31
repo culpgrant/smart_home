@@ -1,177 +1,3 @@
-- id: '1764967266200'
-  alias: Weekday - Christmas Lights - On
-  description: Turn on christmas lights at 3 pm during the week
-  triggers:
-  - trigger: time
-    at: '15:00:00'
-    weekday:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    id: Weekday at 3 pm
-  conditions:
-  - condition: or
-    conditions:
-    - condition: device
-      type: is_off
-      device_id: 02d8481285f1f84f07d7267efade400f
-      entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-      domain: switch
-    - condition: device
-      type: is_off
-      device_id: 5ce9b903edc2cee333e0027bcafde879
-      entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-      domain: switch
-    - condition: device
-      type: is_off
-      device_id: e4496a103b373de1fe42c7ecc5237e88
-      entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-      domain: switch
-  actions:
-  - type: turn_on
-    device_id: 02d8481285f1f84f07d7267efade400f
-    entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-    domain: switch
-  - type: turn_on
-    device_id: 5ce9b903edc2cee333e0027bcafde879
-    entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-    domain: switch
-  - type: turn_on
-    device_id: e4496a103b373de1fe42c7ecc5237e88
-    entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-    domain: switch
-  mode: single
-- id: '1764967514183'
-  alias: Weekend - Christmas Lights - On
-  description: Turn on christmas lights at 9 am weekend
-  triggers:
-  - trigger: time
-    at: 09:00:00
-    id: Weekend at 9 am
-    weekday:
-    - sun
-    - sat
-  conditions:
-  - condition: or
-    conditions:
-    - condition: device
-      type: is_off
-      device_id: 02d8481285f1f84f07d7267efade400f
-      entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-      domain: switch
-    - condition: device
-      type: is_off
-      device_id: 5ce9b903edc2cee333e0027bcafde879
-      entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-      domain: switch
-    - condition: device
-      type: is_off
-      device_id: e4496a103b373de1fe42c7ecc5237e88
-      entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-      domain: switch
-  actions:
-  - type: turn_on
-    device_id: 02d8481285f1f84f07d7267efade400f
-    entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-    domain: switch
-  - type: turn_on
-    device_id: 5ce9b903edc2cee333e0027bcafde879
-    entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-    domain: switch
-  - type: turn_on
-    device_id: e4496a103b373de1fe42c7ecc5237e88
-    entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-    domain: switch
-  mode: single
-- id: '1764967739218'
-  alias: Weekday - Christmas Lights - Off
-  description: Turn off Christmas lights at 10 pm during the week
-  triggers:
-  - trigger: time
-    at: '22:00:00'
-    weekday:
-    - mon
-    - tue
-    - wed
-    - thu
-    - fri
-    id: Weekday at 10 pm
-  conditions:
-  - condition: or
-    conditions:
-    - condition: device
-      type: is_on
-      device_id: 02d8481285f1f84f07d7267efade400f
-      entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-      domain: switch
-    - condition: device
-      type: is_on
-      device_id: 5ce9b903edc2cee333e0027bcafde879
-      entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-      domain: switch
-    - condition: device
-      type: is_on
-      device_id: e4496a103b373de1fe42c7ecc5237e88
-      entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-      domain: switch
-  actions:
-  - type: turn_off
-    device_id: 02d8481285f1f84f07d7267efade400f
-    entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-    domain: switch
-  - type: turn_off
-    device_id: 5ce9b903edc2cee333e0027bcafde879
-    entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-    domain: switch
-  - type: turn_off
-    device_id: e4496a103b373de1fe42c7ecc5237e88
-    entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-    domain: switch
-  mode: single
-- id: '1764967811432'
-  alias: Weekend - Christmas Lights - Off
-  description: Turn off Christmas lights at 11 pm during the weekend
-  triggers:
-  - trigger: time
-    at: '23:00:00'
-    id: Weekend at 11 pm
-    weekday:
-    - sun
-    - sat
-  conditions:
-  - condition: or
-    conditions:
-    - condition: device
-      type: is_on
-      device_id: 02d8481285f1f84f07d7267efade400f
-      entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-      domain: switch
-    - condition: device
-      type: is_on
-      device_id: 5ce9b903edc2cee333e0027bcafde879
-      entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-      domain: switch
-    - condition: device
-      type: is_on
-      device_id: e4496a103b373de1fe42c7ecc5237e88
-      entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-      domain: switch
-  actions:
-  - type: turn_off
-    device_id: 02d8481285f1f84f07d7267efade400f
-    entity_id: 42a7ea336d9cd1ef38bc75602fc730a5
-    domain: switch
-  - type: turn_off
-    device_id: 5ce9b903edc2cee333e0027bcafde879
-    entity_id: 76903222c11ec99fc55ed7ccb0f08b0e
-    domain: switch
-  - type: turn_off
-    device_id: e4496a103b373de1fe42c7ecc5237e88
-    entity_id: 29971ef2a8f6b1e3e6f947e1a8ec4899
-    domain: switch
-  mode: single
 - id: '1766091303568'
   alias: Roomba Weekday Automation - Ask
   description: See if Roomba vacuum should run on first floor
@@ -426,28 +252,30 @@
           event_type: alarmo_failed_to_arm
         - trigger: state
           entity_id: alarm_control_panel.alarmo
-          to:
-          - armed_night
-          - arming
+          to: armed_night
         timeout:
           seconds: 30
         continue_on_timeout: true
       - choose:
         - conditions:
           - condition: template
-            value_template: '{{ wait.trigger is not none and wait.trigger.platform
-              == ''state'' }}
-
-              '
+            value_template: "{{ wait.trigger is not none and\n   wait.trigger.platform
+              == 'state' }}\n"
           sequence:
+          - action: lock.lock
+            target:
+              entity_id: lock.left_garage_door_lock_remotes
+          - action: lock.lock
+            target:
+              entity_id: lock.right_garage_door_ratgdo_lock_remotes
           - action: notify.mobile_app_grants_iphone
             data:
-              message: Armed alarm in Sleep Mode.
               title: "\U0001F512 Alarm Armed"
+              message: Armed alarm in Sleep Mode.
         - conditions:
           - condition: template
-            value_template: "{{ wait.trigger is not none and wait.trigger.platform
-              == 'event'\n   and wait.trigger.event.event_type == 'alarmo_failed_to_arm'
+            value_template: "{{ wait.trigger is not none and\n   wait.trigger.platform
+              == 'event' and\n   wait.trigger.event.event_type ==\n   'alarmo_failed_to_arm'
               }}\n"
           sequence:
           - action: notify.mobile_app_grants_iphone
@@ -467,9 +295,7 @@
           - action: notify.mobile_app_grants_iphone
             data:
               title: ⚠️ Alarm Failed to Arm
-              message: 'Could not arm — no response from Alarmo after 30 seconds.
-
-                '
+              message: Could not arm — no response from Alarmo after 30 seconds.
   mode: single
 - id: '1779048903611'
   alias: Auto Disarm in Morning
@@ -506,6 +332,18 @@
       entity_id: alarm_control_panel.alarmo
     action: alarm_control_panel.alarm_disarm
     data: {}
+  - action: lock.unlock
+    metadata: {}
+    target:
+      entity_id: lock.left_garage_door_lock_remotes
+    data: {}
+    alias: Unlock Left Garage Door Remote
+  - action: lock.unlock
+    metadata: {}
+    target:
+      entity_id: lock.right_garage_door_ratgdo_lock_remotes
+    data: {}
+    alias: Unlock Right Garage Door Remote
   - action: notify.mobile_app_grants_iphone
     data:
       title: "\U0001F513 Alarm Disarmed"
@@ -682,9 +520,10 @@
   description: Sends rich notifications for Frigate detections when alarm is armed.
   triggers:
   - trigger: mqtt
-    topic: frigate/events
-    payload: new
-    value_template: '{{ value_json.type }}'
+    options:
+      topic: frigate/events
+      payload: new
+      value_template: '{{ value_json.type }}'
   conditions:
   - condition: or
     conditions:
@@ -726,28 +565,247 @@
   alias: Doorbell - Notify Family
   description: Send both family phones a snapshot when the doorbell rings.
   triggers:
-    - trigger: state
-      entity_id: binary_sensor.front_door_doorbell_visitor
-      to: "on"
+  - trigger: state
+    entity_id: binary_sensor.front_door_doorbell_visitor
+    to: 'on'
   actions:
-    - delay: "00:00:01"
-    - action: camera.snapshot
-      target:
-        entity_id: camera.doorbell
+  - delay: 00:00:01
+  - action: camera.snapshot
+    target:
+      entity_id: camera.doorbell
+    data:
+      filename: /media/reolink_snapshot/doorbell_ring.jpg
+  - action: notify.family_phones
+    data:
+      title: "\U0001F514 Someone is at the door"
+      message: The front doorbell was rung.
       data:
-        filename: /media/reolink_snapshot/doorbell_ring.jpg
-    - action: notify.family_phones
-      data:
-        title: "🔔 Someone is at the door"
-        message: "The front doorbell was rung."
-        data:
-          image: /media/local/reolink_snapshot/doorbell_ring.jpg
-          push:
-            interruption-level: time-sensitive
-            sound:
-              name: default
-          actions:
-            - action: URI
-              title: View camera
-              uri: homeassistant://navigate/security
+        image: /media/local/reolink_snapshot/doorbell_ring.jpg
+        push:
+          interruption-level: time-sensitive
+          sound:
+            name: default
+        actions:
+        - action: URI
+          title: View camera
+          uri: homeassistant://navigate/security
+  mode: single
+- id: '1789227859360'
+  alias: Morning Backyard Watering
+  description: ''
+  triggers:
+  - trigger: time
+    at: 06:40:00
+    weekday:
+    - mon
+    - wed
+    - fri
+  conditions: []
+  actions:
+  - action: notify.send_message
+    metadata: {}
+    target:
+      entity_id: notify.grants_iphone
+    data:
+      title: Back Yard Watering Started
+      message: Back Yard Watering Started
+  - action: valve.open_valve
+    metadata: {}
+    target:
+      entity_id: valve.back_yard_smart_hose_unnamed_zone_zone
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 13
+      seconds: 0
+      milliseconds: 0
+  - action: valve.close_valve
+    metadata: {}
+    target:
+      entity_id: valve.back_yard_smart_hose_unnamed_zone_zone
+    data: {}
+  - action: valve.open_valve
+    metadata: {}
+    target:
+      entity_id: valve.back_yard_smart_hose_unnamed_zone_zone_2
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 13
+      seconds: 0
+      milliseconds: 0
+  - action: valve.close_valve
+    metadata: {}
+    target:
+      entity_id: valve.back_yard_smart_hose_unnamed_zone_zone_2
+    data: {}
+  - action: notify.send_message
+    metadata: {}
+    target:
+      entity_id: notify.grants_iphone
+    data:
+      title: Back Yard Watering Finished
+      message: Back Yard Watering Finished
+  mode: single
+- id: '1789229659806'
+  alias: New automation
+  description: ''
+  triggers:
+  - trigger: alarm_control_panel.armed
+    target:
+      entity_id: alarm_control_panel.alarmo
+    options:
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: lock.lock
+    metadata: {}
+    target:
+      entity_id:
+      - lock.right_garage_door_ratgdo_lock_remotes
+      - lock.left_garage_door_lock_remotes
+    data: {}
+    alias: Lock Garage Remotes
+  mode: single
+- id: '1789229747850'
+  alias: Alarmo - Unlock Garage Remotes
+  description: ''
+  triggers:
+  - trigger: alarm_control_panel.disarmed
+    target:
+      entity_id: alarm_control_panel.alarmo
+    options:
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: lock.unlock
+    metadata: {}
+    target:
+      entity_id:
+      - lock.left_garage_door_lock_remotes
+      - lock.right_garage_door_ratgdo_lock_remotes
+    data: {}
+  mode: single
+- id: '1789398870981'
+  alias: Sprinkler Front Yard
+  description: ''
+  triggers:
+  - trigger: time
+    at: 06:00:00
+    weekday:
+    - mon
+    - wed
+    - fri
+  conditions: []
+  actions:
+  - action: notify.send_message
+    metadata: {}
+    target:
+      entity_id: notify.grants_iphone
+    data:
+      title: Front Yard Watering Started
+      message: Front Yard Watering Started
+  - action: valve.open_valve
+    metadata: {}
+    target:
+      entity_id: valve.front_yard_smart_hose_unnamed_zone_zone
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 13
+      seconds: 0
+      milliseconds: 0
+  - action: valve.close_valve
+    metadata: {}
+    target:
+      entity_id: valve.front_yard_smart_hose_unnamed_zone_zone
+    data: {}
+  - action: valve.open_valve
+    metadata: {}
+    target:
+      entity_id: valve.front_yard_smart_hose_unnamed_zone_zone_2
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 13
+      seconds: 0
+      milliseconds: 0
+  - action: valve.close_valve
+    metadata: {}
+    target:
+      entity_id: valve.front_yard_smart_hose_unnamed_zone_zone_2
+    data: {}
+  - action: notify.send_message
+    metadata: {}
+    target:
+      entity_id: notify.grants_iphone
+    data:
+      title: Front Yard Watering Finished
+      message: Front Yard Watering Finished
+  mode: single
+- id: '1791663431955'
+  alias: Holiday Outdoor Lights - On
+  description: ''
+  triggers:
+  - trigger: sun.sunset
+    options: {}
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      device_id: f91646565604e22e749a25b2df9d91bd
+    data: {}
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      device_id: 7c7b15642f1a07e887e91effb413e270
+    data: {}
+  mode: single
+- id: '1791663690458'
+  alias: Holiday - Lights Off
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:30:00'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      device_id: f91646565604e22e749a25b2df9d91bd
+    data: {}
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      device_id: 7c7b15642f1a07e887e91effb413e270
+    data: {}
+  mode: single
+- id: '1796010360753'
+  alias: Holiday Indoor Lights - On
+  description: ''
+  triggers:
+  - trigger: sun.sunset
+    options: {}
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.christmas_lights
+    data: {}
+  mode: single
+- id: '1796010466879'
+  alias: Holiday Lights Indoors - Off
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      entity_id: switch.christmas_lights
+    data: {}
   mode: single

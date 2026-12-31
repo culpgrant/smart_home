@@ -6,11 +6,28 @@ default_config:
 frontend:
   themes: !include_dir_merge_named themes
   extra_module_url:
-    - /local/community/custom-sidebar/custom-sidebar-plugin.js?v=16.1.0
+    - /local/community/custom-sidebar/custom-sidebar-plugin-public.js
 
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+mqtt:
+  sensor:
+    - name: "Backyard Audio Level"
+      unique_id: backyard_audio_level
+      state_topic: "frigate/floodlight_backyard/audio/dBFS"
+      unit_of_measurement: "dBFS"
+      value_template: "{{ value | float }}"
+
+template:
+  - binary_sensor:
+      - name: "Backyard Too Loud"
+        unique_id: backyard_too_loud
+        delay_on:
+          minutes: 2
+        state: >
+          {{ states('sensor.backyard_audio_level') | float(-100) > -40 }}
 
 # sensor:
 #   - platform: comed_hourly_pricing
@@ -28,6 +45,16 @@ notify:
 
 # Alerts
 alert:
+  backyard_too_loud:
+    name: Backyard audio is too loud
+    done_message: Backyard audio is back to normal
+    entity_id: binary_sensor.backyard_too_loud
+    state: "on"
+    repeat: 30
+    can_acknowledge: true
+    skip_first: false
+    notifiers:
+      - mobile_app_grants_iphone
   left_garage_door:
     name: Left Garage Door was left open
     done_message: Left Garage Door is closing
